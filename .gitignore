@@ -1,0 +1,15 @@
+# .gitignore
+
+# PowerShell local build/utility scripts
+*.ps1
+
+# Optional: uncomment to ignore generated minified output
+# dist/
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
