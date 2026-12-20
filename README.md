@@ -27,26 +27,26 @@ Include the CSS and JS files in your HTML document.
 ### Development (Unminified)
 ```html
 <head>
-    <link rel="stylesheet" href="css/my_wysiwyg.css">
+    <link rel="stylesheet" href="my_wysiwyg.css">
 </head>
 <body>
     <textarea id="editor" name="content" placeholder="Type your text here..."></textarea>
 
-    <script src="js/my_wysiwyg_i18n.js"></script>
-    <script src="js/my_wysiwyg.js"></script>
+    <script src="my_wysiwyg_i18n.js"></script>
+    <script src="my_wysiwyg.js"></script>
 </body>
 ```
 
 ### Production (Minified)
 ```html
 <head>
-    <link rel="stylesheet" href="css/my_wysiwyg.min.css">
+    <link rel="stylesheet" href="dist/my_wysiwyg.min.css">
 </head>
 <body>
     <textarea id="editor" name="content" placeholder="Type your text here..."></textarea>
 
-    <script src="js/my_wysiwyg_i18n.min.js"></script>
-    <script src="js/my_wysiwyg.min.js"></script>
+    <script src="dist/my_wysiwyg_i18n.min.js"></script>
+    <script src="dist/my_wysiwyg.min.js"></script>
 </body>
 ```
 
