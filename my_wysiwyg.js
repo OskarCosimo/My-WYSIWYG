@@ -2,9 +2,45 @@
 
 /**
  * my_wysiwyg.js
- * Core class for My WYSIWYG
+ * Core class for My WYSIWYG with extensible plugin architecture
  */
 class MyWysiwyg {
+    static _pluginRegistry = new Map();
+
+    /**
+     * Registers a reusable plugin definition globally by name
+     * @param {string} name
+     * @param {object|Function} plugin
+     */
+    static registerPlugin(name, plugin) {
+        if (!name || typeof name !== 'string') {
+            console.error('MyWysiwyg.registerPlugin: Plugin name must be a non-empty string.');
+            return;
+        }
+        if (!plugin || (typeof plugin !== 'object' && typeof plugin !== 'function')) {
+            console.error(`MyWysiwyg.registerPlugin: Invalid plugin definition for "${name}".`);
+            return;
+        }
+        MyWysiwyg._pluginRegistry.set(name, plugin);
+    }
+
+    /**
+     * Unregisters a global plugin definition
+     * @param {string} name
+     * @returns {boolean}
+     */
+    static unregisterPlugin(name) {
+        return MyWysiwyg._pluginRegistry.delete(name);
+    }
+
+    /**
+     * Lists globally registered plugin names
+     * @returns {string[]}
+     */
+    static getRegisteredPlugins() {
+        return Array.from(MyWysiwyg._pluginRegistry.keys());
+    }
+
     constructor(selector, options = {}) {
         this.textarea = typeof selector === 'string' ? document.querySelector(selector) : selector;
 
@@ -13,7 +49,7 @@ class MyWysiwyg {
             return;
         }
 
-        // Updated default options with full formatting suite, themes, and callbacks
+        // Default options with full formatting suite, themes, callbacks, and plugin support
         this.options = Object.assign({
             lang: 'en',
             theme: 'light', // 'light', 'dark', or 'auto'
@@ -24,6 +60,8 @@ class MyWysiwyg {
             showWordCount: true,
             readOnly: false,
             onImageUpload: null, // Optional async callback: (file) => Promise<string>
+            plugins: [],         // Array of plugin names, objects, classes, factories, or [plugin, options] tuples
+            pluginOptions: {},   // Optional map of per-plugin options keyed by plugin name
             toolbar: [
                 'heading', 'fontName', 'fontSize', 'foreColor', 'hiliteColor', '|',
                 'bold', 'italic', 'underline', 'strikeThrough', 'removeFormat', '|',
@@ -35,21 +73,23 @@ class MyWysiwyg {
                 'fullscreen', 'html'
             ],
             emojis: {
-                'Smileys': ['😀','😃','😄','😁','😆','😅','😂','🤣','🥲','☺️','😊','😇','🙂','🙃','😉','😌','😍','🥰','😘','😗','😙','😚','😋','😛','😝','😜','🤪','🤨','🧐','🤓','😎','🥸','🤩','🥳','😏','😒','😞','😔','😟','😕','🙁','☹️','😣','😖','😫','😩','🥺','😢','😭','😤','😠','😡','🤬','🤯','😳','🥵','🥶','😱','😨','😰','😥','😓','🤗','🤔','🤭','🤫','🤥','😶','😐','😑','😬','🙄','😯','😦','😧','😮','😲','🥱','😴','🤤','😪','😵','🤐','🥴','🤢','🤮','🤧','😷','🤒','🤕'],
-                'Gestures & People': ['👋','🤚','🖐','✋','🖖','👌','🤌','🤏','✌️','🤞','🤟','🤘','🤙','👈','👉','👆','🖕','👇','☝️','👍','👎','✊','👊','🤛','🤜','👏','🙌','👐','🤲','🤝','🙏','✍️','💅','🤳','💪','🦾','🦿','🦵','🦶','👂','🦻','👃','🧠','🫀','🫁','🦷','👀','👁','👅','👄','💋','🩸'],
-                'Nature': ['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐻‍❄️','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🐔','🐧','🐦','🐤','🦆','🦅','🦉','🦇','🐺','🐗','🐴','🦄','🐝','🐛','🦋','🐌','🐞','🐜','🕷','🦂','🐢','🐍','🦎','🦖','🦕','🐙','🦑','🦐','🦞','🦀','🐡','🐠','🐟','🐬','🐳','🦈','🐊','🐅','🐆','🦓','🦍','🐘','🦛','🦏','🐪','🦒','🦘','🐃','🐂','🐄','🐎','🐖','🐏','🐑','🦙','🐐','🦌','🐕','🐈','🌲','🌳','🌴','🌵','🌾','🌿','☘️','🍀','🍁','🍂','🍃','🍄','🌍','🌕','☀️','⭐','☁️','⛈','🌤','🌧','🌨','🌩','🌪','🌈','⚡','❄️','🔥','💧','🌊'],
-                'Food & Drink': ['🍏','🍎','🍐','🍊','🍋','🍌','🍉','🍇','🍓','🍈','🍒','🍑','🥭','🍍','🥥','🥝','🍅','🍆','🥑','🥦','🥬','🥒','🌶','🌽','🥕','🧄','🧅','🥔','🍠','🥐','🥯','🍞','🥖','🥨','🧀','🥚','🍳','🧈','🥞','🧇','🥓','🥩','🍗','🍖','🌭','🍔','🍟','🍕','🥪','🌮','🌯','🥗','🥘','🥫','🍝','🍜','🍲','🍛','🍣','🍱','🥟','🍤','🍙','🍚','🍘','🍧','🍨','🍦','🥧','🧁','🍰','🎂','🍮','🍭','🍬','🍫','🍿','🍩','🍪','🌰','🥜','🍯','🥛','🍼','☕','🍵','🧃','🥤','🍺','🍻','🥂','🍷','🥃','🍸','🍹','🍾','🧊'],
-                'Objects & Symbols': ['⌚','📱','💻','⌨️','🖥','🖨','🖱','📷','📹','🎥','📞','☎️','📺','📻','🎙','⏱','⏰','⏳','🔋','🔌','💡','🔦','💸','💵','💶','💷','💰','💳','💎','⚖️','🧰','🔧','🔨','⚒','⚙️','🧱','🔫','💣','🧨','🔪','🗡','⚔️','🛡','🚬','🔮','🩹','🩺','💊','💉','🩸','🧬','🦠','🧪','🌡','🧹','🧻','🚽','🚿','🛁','🧼','🔑','🚪','🛏','🧸','🖼','🛍','🛒','🎁','🎈','🎀','🎊','🎉','✉️','📦','📊','📈','📉','🗓','📅','🗑','📋','📁','📂','📰','📓','📚','📖','🔖','🔗','📎','✂️','🖊','✏️','🔍','🔎','🔒','🔓','❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','💔','❣️','💕','💞','💓','💗','💖','💘','💝','✅','❌','⭕','🛑','⛔','🚫','💯','❗','❓','❕','❔','🎵','🎶']
+                'Smileys': ['😀', '😃', '😄', '😁', '😆', '😅', '😂', '🤣', '🥲', '☺️', '😊', '😇', '🙂', '🙃', '😉', '😌', '😍', '🥰', '😘', '😗', '😙', '😚', '😋', '😛', '😝', '😜', '🤪', '🤨', '🧐', '🤓', '😎', '🥸', '🤩', '🥳', '😏', '😒', '😞', '😔', '😟', '😕', '🙁', '☹️', '😣', '😖', '😫', '😩', '🥺', '😢', '😭', '😤', '😠', '😡', '🤬', '🤯', '😳', '🥵', '🥶', '😱', '😨', '😰', '😥', '😓', '🤗', '🤔', '🤭', '🤫', '🤥', '😶', '😐', '😑', '😬', '🙄', '😯', '😦', '😧', '😮', '😲', '🥱', '😴', '🤤', '😪', '😵', '🤐', '🥴', '🤢', '🤮', '🤧', '😷', '🤒', '🤕'],
+                'Gestures & People': ['👋', '🤚', '🖐', '✋', '🖖', '👌', '🤌', '🤏', '✌️', '🤞', '🤟', '🤘', '🤙', '👈', '👉', '👆', '🖕', '👇', '☝️', '👍', '👎', '✊', '👊', '🤛', '🤜', '👏', '🙌', '👐', '🤲', '🤝', '🙏', '✍️', '💅', '🤳', '💪', '🦾', '🦿', '🦵', '🦶', '👂', '🦻', '👃', '🧠', '🫀', '🫁', '🦷', '👀', '👁', '👅', '👄', '💋', '🩸'],
+                'Nature': ['🐶', '🐱', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼', '🐻‍❄️', '🐨', '🐯', '🦁', '🐮', '🐷', '🐸', '🐵', '🐔', '🐧', '🐦', '🐤', '🦆', '🦅', '🦉', '🦇', '🐺', '🐗', '🐴', '🦄', '🐝', '🐛', '🦋', '🐌', '🐞', '🐜', '🕷', '🦂', '🐢', '🐍', '🦎', '🦖', '🦕', '🐙', '🦑', '🦐', '🦞', '🦀', '🐡', '🐠', '🐟', '🐬', '🐳', '🦈', '🐊', '🐅', '🐆', '🦓', '🦍', '🐘', '🦛', '🦏', '🐪', '🦒', '🦘', '🐃', '🐂', '🐄', '🐎', '🐖', '🐏', '🐑', '🦙', '🐐', '🦌', '🐕', '🐈', '🌲', '🌳', '🌴', '🌵', '🌾', '🌿', '☘️', '🍀', '🍁', '🍂', '🍃', '🍄', '🌍', '🌕', '☀️', '⭐', '☁️', '⛈', '🌤', '🌧', '🌨', '🌩', '🌪', '🌈', '⚡', '❄️', '🔥', '💧', '🌊'],
+                'Food & Drink': ['🍏', '🍎', '🍐', '🍊', '🍋', '🍌', '🍉', '🍇', '🍓', '🍈', '🍒', '🍑', '🥭', '🍍', '🥥', '🥝', '🍅', '🍆', '🥑', '🥦', '🥬', '🥒', '🌶', '🌽', '🥕', '🧄', '🧅', '🥔', '🍠', '🥐', '🥯', '🍞', '🥖', '🥨', '🧀', '🥚', '🍳', '🧈', '🥞', '🧇', '🥓', '🥩', '🍗', '🍖', '🌭', '🍔', '🍟', '🍕', '🥪', '🌮', '🌯', '🥗', '🥘', '🥫', '🍝', '🍜', '🍲', '🍛', '🍣', '🍱', '🥟', '🍤', '🍙', '🍚', '🍘', '🍧', '🍨', '🍦', '🥧', '🧁', '🍰', '🎂', '🍮', '🍭', '🍬', '🍫', '🍿', '🍩', '🍪', '🌰', '🥜', '🍯', '🥛', '🍼', '☕', '🍵', '🧃', '🥤', '🍺', '🍻', '🥂', '🍷', '🥃', '🍸', '🍹', '🍾', '🧊'],
+                'Objects & Symbols': ['⌚', '📱', '💻', '⌨️', '🖥', '🖨', '🖱', '📷', '📹', '🎥', '📞', '☎️', '📺', '📻', '🎙', '⏱', '⏰', '⏳', '🔋', '🔌', '💡', '🔦', '💸', '💵', '💶', '💷', '💰', '💳', '💎', '⚖️', '🧰', '🔧', '🔨', '⚒', '⚙️', '🧱', '🔫', '💣', '🧨', '🔪', '🗡', '⚔️', '🛡', '🚬', '🔮', '🩹', '🩺', '💊', '💉', '🩸', '🧬', '🦠', '🧪', '🌡', '🧹', '🧻', '🚽', '🚿', '🛁', '🧼', '🔑', '🚪', '🛏', '🧸', '🖼', '🛍', '🛒', '🎁', '🎈', '🎀', '🎊', '🎉', '✉️', '📦', '📊', '📈', '📉', '🗓', '📅', '🗑', '📋', '📁', '📂', '📰', '📓', '📚', '📖', '🔖', '🔗', '📎', '✂️', '🖊', '✏️', '🔍', '🔎', '🔒', '🔓', '❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '🤎', '💔', '❣️', '💕', '💞', '💓', '💗', '💖', '💘', '💝', '✅', '❌', '⭕', '🛑', '⛔', '🚫', '💯', '❗', '❓', '❕', '❔', '🎵', '🎶']
             }
         }, options);
 
-        this.i18n = typeof MyWysiwygI18n !== 'undefined' && MyWysiwygI18n[this.options.lang]
+        const baseI18n = typeof MyWysiwygI18n !== 'undefined' && MyWysiwygI18n[this.options.lang]
             ? MyWysiwygI18n[this.options.lang]
             : { chars: 'Chars', words: 'Words', editLink: 'Edit', removeLink: 'Unlink' };
+        this.i18n = Object.assign({}, baseI18n);
 
         this.isHtmlView = false;
         this.isFullscreen = false;
         this.isReadOnly = Boolean(this.options.readOnly);
+        this.isInitialized = false;
         this.savedSelection = null;
         this.activeLinkNode = null;
         this.toolbarButtons = new Map();
@@ -57,6 +97,8 @@ class MyWysiwyg {
         this.headingSelect = null;
         this.fontSelect = null;
         this.sizeSelect = null;
+        this._plugins = new Map();
+        this._pluginToolbarActions = new Map();
         this._emojiPickerBuilt = false;
         this._isEmpty = null;
         this._limitReached = false;
@@ -65,6 +107,7 @@ class MyWysiwyg {
         this._boundDocClick = this._handleDocumentClick.bind(this);
         this._boundSelectionChange = this._handleSelectionChange.bind(this);
 
+        this._preparePlugins();
         this._init();
     }
 
@@ -107,8 +150,334 @@ class MyWysiwyg {
         this.setReadOnly(this.isReadOnly);
         this._updateStatusCounts();
         this._checkEmptyState();
+
+        this.isInitialized = true;
+        this._initPlugins();
+        this._runPluginHook('onReady', this);
         this._dispatchEvent('mywysiwyg:ready', { instance: this });
     }
+
+    /* --- PLUGIN SYSTEM --- */
+
+    /**
+     * Resolves and stages configured plugins before the toolbar is built
+     */
+    _preparePlugins() {
+        if (!Array.isArray(this.options.plugins)) return;
+        this.options.plugins.forEach(entry => {
+            this._registerPluginEntry(entry, undefined, false);
+        });
+    }
+
+    /**
+     * Normalizes a plugin entry (string, object, class, factory, or tuple)
+     * @param {string|object|Function|Array} rawEntry
+     * @param {object} [explicitOptions]
+     * @returns {{name: string, api: object, options: object}|null}
+     */
+    _resolvePlugin(rawEntry, explicitOptions) {
+        let target = rawEntry;
+        let tupleOptions = {};
+
+        if (Array.isArray(rawEntry)) {
+            target = rawEntry[0];
+            tupleOptions = (rawEntry[1] && typeof rawEntry[1] === 'object') ? rawEntry[1] : {};
+        }
+
+        let registryName = null;
+        if (typeof target === 'string') {
+            registryName = target;
+            if (!MyWysiwyg._pluginRegistry.has(target)) {
+                console.warn(`MyWysiwyg: Plugin "${target}" is not registered.`);
+                return null;
+            }
+            target = MyWysiwyg._pluginRegistry.get(target);
+        }
+
+        const pluginOptionsMap = this.options.pluginOptions && typeof this.options.pluginOptions === 'object'
+            ? this.options.pluginOptions
+            : {};
+
+        const baseName = registryName || (target && target.name ? String(target.name) : null);
+        const mappedOptions = baseName && pluginOptionsMap[baseName] && typeof pluginOptionsMap[baseName] === 'object'
+            ? pluginOptionsMap[baseName]
+            : {};
+
+        const mergedOptions = Object.assign({}, mappedOptions, tupleOptions, explicitOptions || {});
+        let api = null;
+
+        try {
+            if (typeof target === 'function') {
+                const fnSource = Function.prototype.toString.call(target);
+                const isClass = /^class\s/.test(fnSource) || Boolean(target.prototype && typeof target.prototype.init === 'function');
+                api = isClass ? new target(this, mergedOptions) : target(this, mergedOptions);
+            } else if (target && typeof target === 'object') {
+                api = target;
+            }
+        } catch (err) {
+            console.error(`MyWysiwyg: Failed to instantiate plugin "${baseName || 'anonymous'}".`, err);
+            return null;
+        }
+
+        if (!api || typeof api !== 'object') {
+            console.warn(`MyWysiwyg: Plugin "${baseName || 'anonymous'}" did not return a valid plugin object.`);
+            return null;
+        }
+
+        const resolvedName = api.name || registryName;
+        if (!resolvedName || typeof resolvedName !== 'string') {
+            console.warn('MyWysiwyg: Plugin must define a unique string "name".');
+            return null;
+        }
+
+        const finalOptions = mappedOptions !== pluginOptionsMap[resolvedName] && pluginOptionsMap[resolvedName]
+            ? Object.assign({}, pluginOptionsMap[resolvedName], mergedOptions)
+            : mergedOptions;
+
+        return { name: resolvedName, api, options: finalOptions };
+    }
+
+    /**
+     * Registers a plugin entry on this instance and merges its i18n and toolbar metadata
+     * @param {string|object|Function|Array} rawEntry
+     * @param {object} [explicitOptions]
+     * @param {boolean} [initImmediately]
+     * @returns {object|null}
+     */
+    _registerPluginEntry(rawEntry, explicitOptions, initImmediately = false) {
+        const resolved = this._resolvePlugin(rawEntry, explicitOptions);
+        if (!resolved) return null;
+
+        if (this._plugins.has(resolved.name)) {
+            console.warn(`MyWysiwyg: Plugin "${resolved.name}" is already attached to this instance.`);
+            return this._plugins.get(resolved.name).api;
+        }
+
+        this._plugins.set(resolved.name, {
+            name: resolved.name,
+            api: resolved.api,
+            options: resolved.options,
+            initialized: false
+        });
+
+        // Merge plugin-provided fallback i18n strings without overriding existing dictionary entries
+        if (resolved.api.i18n && typeof resolved.api.i18n === 'object') {
+            this.registerI18n(resolved.api.i18n);
+        }
+
+        // Register plugin-provided toolbar actions
+        if (resolved.api.toolbarActions && typeof resolved.api.toolbarActions === 'object') {
+            for (const [actionName, config] of Object.entries(resolved.api.toolbarActions)) {
+                if (config && typeof config === 'object') {
+                    this._pluginToolbarActions.set(actionName, config);
+                }
+            }
+        }
+
+        if (initImmediately && this.isInitialized) {
+            this._initializeSinglePlugin(this._plugins.get(resolved.name));
+            if (typeof resolved.api.onReady === 'function') {
+                try {
+                    resolved.api.onReady(this);
+                } catch (err) {
+                    console.error(`MyWysiwyg: Plugin "${resolved.name}" threw in onReady.`, err);
+                }
+            }
+            this._dispatchEvent('mywysiwyg:plugin-added', { name: resolved.name, plugin: resolved.api });
+        }
+
+        return resolved.api;
+    }
+
+    /**
+     * Initializes all staged plugins after the editor DOM is ready
+     */
+    _initPlugins() {
+        this._plugins.forEach(entry => {
+            this._initializeSinglePlugin(entry);
+        });
+    }
+
+    /**
+     * Safely executes a plugin's init hook once
+     * @param {{name: string, api: object, options: object, initialized: boolean}} entry
+     */
+    _initializeSinglePlugin(entry) {
+        if (!entry || entry.initialized) return;
+        entry.initialized = true;
+        if (typeof entry.api.init === 'function') {
+            try {
+                entry.api.init(this, entry.options);
+            } catch (err) {
+                console.error(`MyWysiwyg: Plugin "${entry.name}" threw during init.`, err);
+            }
+        }
+    }
+
+    /**
+     * Invokes a lifecycle hook on all attached plugins.
+     * Stops early and returns true if any plugin returns strict true.
+     * @param {string} hookName
+     * @param {...*} args
+     * @returns {boolean}
+     */
+    _runPluginHook(hookName, ...args) {
+        let handled = false;
+        for (const entry of this._plugins.values()) {
+            const fn = entry.api && entry.api[hookName];
+            if (typeof fn !== 'function') continue;
+            try {
+                if (fn.apply(entry.api, args) === true) {
+                    handled = true;
+                    break;
+                }
+            } catch (err) {
+                console.error(`MyWysiwyg: Plugin "${entry.name}" threw in ${hookName}.`, err);
+            }
+        }
+        return handled;
+    }
+
+    /**
+     * Runs a value-transforming pipeline hook across all attached plugins
+     * @param {string} hookName
+     * @param {*} initialValue
+     * @returns {*}
+     */
+    _pipePluginHook(hookName, initialValue) {
+        let value = initialValue;
+        for (const entry of this._plugins.values()) {
+            const fn = entry.api && entry.api[hookName];
+            if (typeof fn !== 'function') continue;
+            try {
+                const nextValue = fn.call(entry.api, this, value);
+                if (nextValue !== undefined) {
+                    value = nextValue;
+                }
+            } catch (err) {
+                console.error(`MyWysiwyg: Plugin "${entry.name}" threw in ${hookName}.`, err);
+            }
+        }
+        return value;
+    }
+
+    /**
+     * Installs a plugin at runtime on this editor instance
+     * @param {string|object|Function|Array} plugin
+     * @param {object} [pluginOptions]
+     * @returns {object|null}
+     */
+    use(plugin, pluginOptions) {
+        return this._registerPluginEntry(plugin, pluginOptions, true);
+    }
+
+    /**
+     * Returns an attached plugin API object by name
+     * @param {string} name
+     * @returns {object|null}
+     */
+    getPlugin(name) {
+        const entry = this._plugins.get(name);
+        return entry ? entry.api : null;
+    }
+
+    /**
+     * Checks whether a plugin is attached to this instance
+     * @param {string} name
+     * @returns {boolean}
+     */
+    hasPlugin(name) {
+        return this._plugins.has(name);
+    }
+
+    /**
+     * Merges fallback i18n strings for the current language without overriding existing keys
+     * @param {object} langMap - Object keyed by language code (e.g. { en: {...}, it: {...} })
+     */
+    registerI18n(langMap) {
+        if (!langMap || typeof langMap !== 'object') return;
+        const fallback = langMap.en && typeof langMap.en === 'object' ? langMap.en : {};
+        const localized = langMap[this.options.lang] && typeof langMap[this.options.lang] === 'object'
+            ? langMap[this.options.lang]
+            : {};
+        const merged = Object.assign({}, fallback, localized);
+        for (const [key, val] of Object.entries(merged)) {
+            if (!(key in this.i18n)) {
+                this.i18n[key] = val;
+            }
+        }
+    }
+
+    /**
+     * Dynamically injects a custom button into the toolbar
+     * @param {string} action
+     * @param {object} config - { icon, title, toggle, allowInReadOnly, allowInHtmlView, onClick }
+     * @param {string|number} [position='end'] - 'start', 'end', or existing action name to insert after
+     * @returns {HTMLButtonElement|null}
+     */
+    addToolbarButton(action, config, position = 'end') {
+        if (!this.toolbar || !action || !config || typeof config !== 'object') return null;
+
+        if (this.toolbarButtons.has(action)) {
+            return this.toolbarButtons.get(action);
+        }
+
+        this._pluginToolbarActions.set(action, config);
+
+        const btn = this._createButton(action);
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            this._executeCommand(action, null, btn);
+        });
+
+        this.toolbarButtons.set(action, btn);
+        this.toolbarControls.push(btn);
+
+        if (this.isReadOnly && !config.allowInReadOnly) {
+            btn.disabled = true;
+        }
+
+        const expandBtn = this.toolbar.querySelector('.expand-btn');
+
+        if (position === 'start') {
+            this.toolbar.insertBefore(btn, this.toolbar.firstChild);
+        } else if (typeof position === 'string' && position !== 'end' && this.toolbarButtons.has(position)) {
+            const ref = this.toolbarButtons.get(position);
+            this.toolbar.insertBefore(btn, ref.nextSibling);
+        } else if (expandBtn) {
+            this.toolbar.insertBefore(btn, expandBtn);
+        } else {
+            this.toolbar.appendChild(btn);
+        }
+
+        return btn;
+    }
+
+    /**
+     * Updates the visual active state and aria-pressed attribute of a toolbar button
+     * @param {string} action
+     * @param {boolean} active
+     */
+    updateToolbarButtonState(action, active) {
+        const btn = this.toolbarButtons.get(action);
+        if (!btn) return;
+        const isActive = Boolean(active);
+        btn.classList.toggle('active', isActive);
+        if (btn.hasAttribute('aria-pressed')) {
+            btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        }
+    }
+
+    /**
+     * Public helper to emit a custom editor event from plugins
+     * @param {string} name
+     * @param {object} [detail]
+     */
+    emit(name, detail = {}) {
+        this._dispatchEvent(name, detail);
+    }
+
+    /* --- CORE EVENTS & STATE --- */
 
     /**
      * Handles outside clicks to close open popups efficiently
@@ -143,6 +512,7 @@ class MyWysiwyg {
         if (!this.editor.contains(selection.anchorNode)) return;
 
         this._scheduleToolbarStateUpdate();
+        this._runPluginHook('onSelectionChange', this);
     }
 
     _scheduleToolbarStateUpdate() {
@@ -206,7 +576,7 @@ class MyWysiwyg {
                     const match = Array.from(this.fontSelect.options).find(opt => opt.value.toLowerCase() === fontVal.toLowerCase());
                     if (match) this.fontSelect.value = match.value;
                 }
-            } catch (e) {}
+            } catch (e) { }
         }
 
         // Sync font size dropdown
@@ -217,7 +587,7 @@ class MyWysiwyg {
                     const match = Array.from(this.sizeSelect.options).find(opt => opt.value === sizeVal);
                     if (match) this.sizeSelect.value = match.value;
                 }
-            } catch (e) {}
+            } catch (e) { }
         }
     }
 
@@ -250,6 +620,7 @@ class MyWysiwyg {
         if (this.container) {
             this.container.setAttribute('data-theme', resolved);
         }
+        this._runPluginHook('onThemeChange', this, resolved);
     }
 
     /**
@@ -269,7 +640,7 @@ class MyWysiwyg {
             this.editor.setAttribute('contenteditable', String(!this.isReadOnly));
         }
         this.toolbarControls.forEach(ctrl => {
-            if (ctrl.dataset.action === 'fullscreen') return;
+            if (ctrl.dataset.action === 'fullscreen' || ctrl.dataset.allowReadOnly === 'true') return;
             ctrl.disabled = this.isReadOnly;
         });
         if (this.isReadOnly) {
@@ -277,6 +648,7 @@ class MyWysiwyg {
             this._hideLinkTooltip();
             if (this.emojiPicker) this.emojiPicker.classList.remove('show');
         }
+        this._runPluginHook('onReadOnlyChange', this, this.isReadOnly);
     }
 
     /**
@@ -291,6 +663,7 @@ class MyWysiwyg {
             btn.classList.toggle('active', this.isFullscreen);
             btn.setAttribute('aria-pressed', this.isFullscreen ? 'true' : 'false');
         }
+        this._runPluginHook('onFullscreenToggle', this, this.isFullscreen);
     }
 
     _buildToolbar() {
@@ -429,7 +802,7 @@ class MyWysiwyg {
                 return;
             }
 
-            // Standard Buttons
+            // Standard & plugin-registered buttons
             const btn = this._createButton(action);
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -457,22 +830,32 @@ class MyWysiwyg {
     }
 
     _createButton(action) {
+        const pluginAction = this._pluginToolbarActions.get(action);
         const btn = document.createElement('button');
         btn.className = 'my-wysiwyg-btn';
         btn.type = 'button';
         btn.dataset.action = action;
-        const label = this.i18n[action] || action;
+
+        if (pluginAction && pluginAction.allowInReadOnly) {
+            btn.dataset.allowReadOnly = 'true';
+        }
+        if (pluginAction && pluginAction.className) {
+            btn.classList.add(pluginAction.className);
+        }
+
+        const label = (pluginAction && (this.i18n[action] || pluginAction.title)) || this.i18n[action] || action;
         btn.title = label;
         btn.setAttribute('aria-label', label);
+
         const toggleActions = new Set([
             'bold', 'italic', 'underline', 'strikeThrough',
             'alignLeft', 'alignCenter', 'alignRight', 'alignJustify',
             'ul', 'ol', 'blockquote', 'fullscreen', 'html'
         ]);
-        if (toggleActions.has(action)) {
+        if (toggleActions.has(action) || (pluginAction && pluginAction.toggle)) {
             btn.setAttribute('aria-pressed', 'false');
         }
-        btn.innerHTML = this._getIconForAction(action);
+        btn.innerHTML = (pluginAction && pluginAction.icon) || this._getIconForAction(action);
         return btn;
     }
 
@@ -897,6 +1280,10 @@ class MyWysiwyg {
             }
         }
 
+        if (this._runPluginHook('onKeydown', this, e)) {
+            return;
+        }
+
         if (this.isReadOnly) {
             e.preventDefault();
             return;
@@ -966,6 +1353,10 @@ class MyWysiwyg {
      * @param {ClipboardEvent} e
      */
     _handlePaste(e) {
+        if (this._runPluginHook('onPaste', this, e)) {
+            return;
+        }
+
         if (this.isReadOnly) {
             e.preventDefault();
             return;
@@ -1225,6 +1616,20 @@ class MyWysiwyg {
     }
 
     _executeCommand(command, value = null, triggerEl = null) {
+        if (this._runPluginHook('onCommand', this, command, value, triggerEl)) {
+            return;
+        }
+
+        const pluginAction = this._pluginToolbarActions.get(command);
+        if (pluginAction) {
+            if (this.isReadOnly && !pluginAction.allowInReadOnly) return;
+            if (this.isHtmlView && !pluginAction.allowInHtmlView) return;
+            if (typeof pluginAction.onClick === 'function') {
+                pluginAction.onClick(this, { value, button: triggerEl });
+            }
+            return;
+        }
+
         if (command === 'fullscreen') {
             this.toggleFullscreen();
             return;
@@ -1331,6 +1736,7 @@ class MyWysiwyg {
             this.editor.style.fontFamily = '';
             this.editor.style.whiteSpace = 'normal';
         }
+        this._runPluginHook('onHtmlViewToggle', this, this.isHtmlView);
     }
 
     _handleInput() {
@@ -1351,12 +1757,15 @@ class MyWysiwyg {
         const wordCount = this._updateStatusCounts(currentLength, text);
         this._syncTextarea();
         this._checkEmptyState();
-        this._dispatchEvent('mywysiwyg:change', {
+
+        const payload = {
             html: this.textarea.value,
             text,
             charCount: currentLength,
             wordCount
-        });
+        };
+        this._runPluginHook('onInput', this, payload);
+        this._dispatchEvent('mywysiwyg:change', payload);
     }
 
     _notifyLimitReached(charCount) {
@@ -1369,6 +1778,9 @@ class MyWysiwyg {
     }
 
     _syncTextarea() {
+        if (this._runPluginHook('onBeforeSync', this)) {
+            return;
+        }
         this.textarea.value = this.isHtmlView ? this.editor.innerText : this.editor.innerHTML;
     }
 
@@ -1428,8 +1840,10 @@ class MyWysiwyg {
      * @param {string} html
      */
     setHtml(html) {
-        this.editor.innerHTML = this._sanitizeHtml(html);
+        const nextHtml = this._pipePluginHook('onBeforeSetHtml', html);
+        this.editor.innerHTML = this._sanitizeHtml(nextHtml);
         this._handleInput();
+        this._runPluginHook('onAfterSetHtml', this, this.editor.innerHTML);
     }
 
     /**
@@ -1437,7 +1851,8 @@ class MyWysiwyg {
      * @returns {string}
      */
     getHtml() {
-        return this._sanitizeHtml(this.isHtmlView ? this.editor.textContent : this.editor.innerHTML);
+        const currentHtml = this._sanitizeHtml(this.isHtmlView ? this.editor.textContent : this.editor.innerHTML);
+        return this._pipePluginHook('onBeforeGetHtml', currentHtml);
     }
 
     /**
@@ -1449,9 +1864,22 @@ class MyWysiwyg {
     }
 
     /**
-     * Cleanly tears down the editor instance and removes global listeners
+     * Cleanly tears down the editor instance, attached plugins, and global listeners
      */
     destroy() {
+        const pluginEntries = Array.from(this._plugins.values()).reverse();
+        pluginEntries.forEach(entry => {
+            if (typeof entry.api.onDestroy === 'function') {
+                try {
+                    entry.api.onDestroy(this);
+                } catch (err) {
+                    console.error(`MyWysiwyg: Plugin "${entry.name}" threw during onDestroy.`, err);
+                }
+            }
+        });
+        this._plugins.clear();
+        this._pluginToolbarActions.clear();
+
         if (this._stateRafId !== null) {
             cancelAnimationFrame(this._stateRafId);
             this._stateRafId = null;

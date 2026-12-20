@@ -20,7 +20,12 @@ const MyWysiwygI18n = {
         code: 'Insert Code Block', hr: 'Horizontal Rule',
         undo: 'Undo', redo: 'Redo', fullscreen: 'Fullscreen', html: 'Source Code (HTML)',
         expand: 'Toggle Toolbar', chars: 'Characters', words: 'Words', limitReached: 'Character limit reached!',
-        insert: 'Insert', save: 'Save', cancel: 'Cancel'
+        insert: 'Insert', save: 'Save', cancel: 'Cancel',
+        codeWorkspace: 'Code Workspace', explorer: 'Explorer', files: 'Files',
+        copyCode: 'Copy', copied: 'Copied!', newFile: 'New File', deleteFile: 'Delete File',
+        fileNamePlaceholder: 'path/to/file.js', noFiles: 'No files yet',
+        line: 'Ln', col: 'Col', statusCreated: 'Created', statusModified: 'Modified',
+        closeWorkspace: 'Back to Editor'
     },
     // 2. Italian
     it: {
@@ -36,7 +41,12 @@ const MyWysiwygI18n = {
         code: 'Inserisci Blocco Codice', hr: 'Linea Orizzontale',
         undo: 'Annulla', redo: 'Ripeti', fullscreen: 'Schermo Intero', html: 'Sorgente (HTML)',
         expand: 'Espandi Barra', chars: 'Caratteri', words: 'Parole', limitReached: 'Limite caratteri raggiunto!',
-        insert: 'Inserisci', save: 'Salva', cancel: 'Annulla'
+        insert: 'Inserisci', save: 'Salva', cancel: 'Annulla',
+        codeWorkspace: 'Area Codice', explorer: 'Esplora', files: 'File',
+        copyCode: 'Copia', copied: 'Copiato!', newFile: 'Nuovo File', deleteFile: 'Elimina File',
+        fileNamePlaceholder: 'percorso/file.js', noFiles: 'Nessun file',
+        line: 'Riga', col: 'Col', statusCreated: 'Creato', statusModified: 'Modificato',
+        closeWorkspace: 'Torna all\'Editor'
     },
     // 3. Spanish
     es: {
@@ -52,7 +62,12 @@ const MyWysiwygI18n = {
         code: 'Insertar código', hr: 'Línea horizontal',
         undo: 'Deshacer', redo: 'Rehacer', fullscreen: 'Pantalla completa', html: 'Código fuente (HTML)',
         expand: 'Expandir barra', chars: 'Caracteres', words: 'Palabras', limitReached: '¡Límite de caracteres alcanzado!',
-        insert: 'Insertar', save: 'Guardar', cancel: 'Cancelar'
+        insert: 'Insertar', save: 'Guardar', cancel: 'Cancelar',
+        codeWorkspace: 'Área de código', explorer: 'Explorador', files: 'Archivos',
+        copyCode: 'Copiar', copied: '¡Copiado!', newFile: 'Nuevo archivo', deleteFile: 'Eliminar archivo',
+        fileNamePlaceholder: 'ruta/al/archivo.js', noFiles: 'Aún no hay archivos',
+        line: 'Lín', col: 'Col', statusCreated: 'Creado', statusModified: 'Modificado',
+        closeWorkspace: 'Volver al editor'
     },
     // 4. French
     fr: {
@@ -68,7 +83,12 @@ const MyWysiwygI18n = {
         code: 'Insérer un bloc de code', hr: 'Ligne horizontale',
         undo: 'Annuler', redo: 'Rétablir', fullscreen: 'Plein écran', html: 'Code source (HTML)',
         expand: 'Développer la barre', chars: 'Caractères', words: 'Mots', limitReached: 'Limite de caractères atteinte !',
-        insert: 'Insérer', save: 'Enregistrer', cancel: 'Annuler'
+        insert: 'Insérer', save: 'Enregistrer', cancel: 'Annuler',
+        codeWorkspace: 'Espace code', explorer: 'Explorateur', files: 'Fichiers',
+        copyCode: 'Copier', copied: 'Copié !', newFile: 'Nouveau fichier', deleteFile: 'Supprimer le fichier',
+        fileNamePlaceholder: 'chemin/fichier.js', noFiles: 'Aucun fichier',
+        line: 'Lig', col: 'Col', statusCreated: 'Créé', statusModified: 'Modifié',
+        closeWorkspace: 'Retour à l\'éditeur'
     },
     // 5. German
     de: {
@@ -84,7 +104,12 @@ const MyWysiwygI18n = {
         code: 'Codeblock einfügen', hr: 'Horizontale Linie',
         undo: 'Rückgängig', redo: 'Wiederholen', fullscreen: 'Vollbild', html: 'Quellcode (HTML)',
         expand: 'Symbolleiste erweitern', chars: 'Zeichen', words: 'Wörter', limitReached: 'Zeichenlimit erreicht!',
-        insert: 'Einfügen', save: 'Speichern', cancel: 'Abbrechen'
+        insert: 'Einfügen', save: 'Speichern', cancel: 'Abbrechen',
+        codeWorkspace: 'Codebereich', explorer: 'Explorer', files: 'Dateien',
+        copyCode: 'Kopieren', copied: 'Kopiert!', newFile: 'Neue Datei', deleteFile: 'Datei löschen',
+        fileNamePlaceholder: 'pfad/datei.js', noFiles: 'Noch keine Dateien',
+        line: 'Zl', col: 'Sp', statusCreated: 'Erstellt', statusModified: 'Geändert',
+        closeWorkspace: 'Zurück zum Editor'
     },
     // 6. Portuguese
     pt: {
@@ -100,7 +125,12 @@ const MyWysiwygI18n = {
         code: 'Inserir bloco de código', hr: 'Linha horizontal',
         undo: 'Desfazer', redo: 'Refazer', fullscreen: 'Tela cheia', html: 'Código-fonte (HTML)',
         expand: 'Expandir barra', chars: 'Caracteres', words: 'Palavras', limitReached: 'Limite de caracteres atingido!',
-        insert: 'Inserir', save: 'Salvar', cancel: 'Cancelar'
+        insert: 'Inserir', save: 'Salvar', cancel: 'Cancelar',
+        codeWorkspace: 'Área de código', explorer: 'Explorador', files: 'Arquivos',
+        copyCode: 'Copiar', copied: 'Copiado!', newFile: 'Novo arquivo', deleteFile: 'Excluir arquivo',
+        fileNamePlaceholder: 'caminho/arquivo.js', noFiles: 'Nenhum arquivo',
+        line: 'Lin', col: 'Col', statusCreated: 'Criado', statusModified: 'Modificado',
+        closeWorkspace: 'Voltar ao editor'
     },
     // 7. Russian
     ru: {
@@ -116,7 +146,12 @@ const MyWysiwygI18n = {
         code: 'Вставить код', hr: 'Горизонтальная линия',
         undo: 'Отменить', redo: 'Повторить', fullscreen: 'На весь экран', html: 'Исходный код (HTML)',
         expand: 'Развернуть панель', chars: 'Символы', words: 'Слова', limitReached: 'Достигнут лимит символов!',
-        insert: 'Вставить', save: 'Сохранить', cancel: 'Отмена'
+        insert: 'Вставить', save: 'Сохранить', cancel: 'Отмена',
+        codeWorkspace: 'Рабочая область кода', explorer: 'Проводник', files: 'Файлы',
+        copyCode: 'Копировать', copied: 'Скопировано!', newFile: 'Новый файл', deleteFile: 'Удалить файл',
+        fileNamePlaceholder: 'путь/файл.js', noFiles: 'Файлов пока нет',
+        line: 'Стр', col: 'Стлб', statusCreated: 'Создан', statusModified: 'Изменён',
+        closeWorkspace: 'Назад к редактору'
     },
     // 8. Chinese (Simplified)
     zh: {
@@ -132,7 +167,12 @@ const MyWysiwygI18n = {
         code: '插入代码块', hr: '水平线',
         undo: '撤销', redo: '重做', fullscreen: '全屏', html: '源代码 (HTML)',
         expand: '展开工具栏', chars: '字符', words: '字数', limitReached: '达到字符限制！',
-        insert: '插入', save: '保存', cancel: '取消'
+        insert: '插入', save: '保存', cancel: '取消',
+        codeWorkspace: '代码工作区', explorer: '资源管理器', files: '文件',
+        copyCode: '复制', copied: '已复制！', newFile: '新建文件', deleteFile: '删除文件',
+        fileNamePlaceholder: '路径/文件.js', noFiles: '暂无文件',
+        line: '行', col: '列', statusCreated: '已创建', statusModified: '已修改',
+        closeWorkspace: '返回编辑器'
     },
     // 9. Japanese
     ja: {
@@ -148,7 +188,12 @@ const MyWysiwygI18n = {
         code: 'コードブロックを挿入', hr: '水平線',
         undo: '元に戻す', redo: 'やり直し', fullscreen: '全画面', html: 'ソースコード (HTML)',
         expand: 'ツールバーを展開', chars: '文字', words: '単語', limitReached: '文字数制限に達しました！',
-        insert: '挿入', save: '保存', cancel: 'キャンセル'
+        insert: '挿入', save: '保存', cancel: 'キャンセル',
+        codeWorkspace: 'コードワークスペース', explorer: 'エクスプローラー', files: 'ファイル',
+        copyCode: 'コピー', copied: 'コピーしました！', newFile: '新規ファイル', deleteFile: 'ファイルを削除',
+        fileNamePlaceholder: 'path/to/file.js', noFiles: 'ファイルがありません',
+        line: '行', col: '列', statusCreated: '作成済み', statusModified: '変更済み',
+        closeWorkspace: 'エディタに戻る'
     },
     // 10. Arabic
     ar: {
@@ -164,7 +209,12 @@ const MyWysiwygI18n = {
         code: 'إدراج كود', hr: 'خط أفقي',
         undo: 'تراجع', redo: 'إعادة', fullscreen: 'ملء الشاشة', html: 'شفرة المصدر (HTML)',
         expand: 'توسيع شريط الأدوات', chars: 'أحرف', words: 'كلمات', limitReached: 'تم الوصول إلى الحد الأقصى للأحرف!',
-        insert: 'إدراج', save: 'حفظ', cancel: 'إلغاء'
+        insert: 'إدراج', save: 'حفظ', cancel: 'إلغاء',
+        codeWorkspace: 'مساحة الكود', explorer: 'المستكشف', files: 'الملفات',
+        copyCode: 'نسخ', copied: 'تم النسخ!', newFile: 'ملف جديد', deleteFile: 'حذف الملف',
+        fileNamePlaceholder: 'path/to/file.js', noFiles: 'لا توجد ملفات بعد',
+        line: 'سطر', col: 'عمود', statusCreated: 'تم الإنشاء', statusModified: 'معدل',
+        closeWorkspace: 'العودة إلى المحرر'
     },
     // 11. Hindi
     hi: {
@@ -180,7 +230,12 @@ const MyWysiwygI18n = {
         code: 'कोड ब्लॉक डालें', hr: 'क्षैतिज रेखा',
         undo: 'पूर्ववत करें', redo: 'फिर से करें', fullscreen: 'पूर्ण स्क्रीन', html: 'स्रोत कोड (HTML)',
         expand: 'टूलबार का विस्तार करें', chars: 'वर्ण', words: 'शब्द', limitReached: 'वर्ण सीमा पार हो गई!',
-        insert: 'डालें', save: 'सहेजें', cancel: 'रद्द करें'
+        insert: 'डालें', save: 'सहेजें', cancel: 'रद्द करें',
+        codeWorkspace: 'कोड कार्यक्षेत्र', explorer: 'एक्सप्लोरर', files: 'फ़ाइलें',
+        copyCode: 'कॉपी करें', copied: 'कॉपी हो गया!', newFile: 'नई फ़ाइल', deleteFile: 'फ़ाइल हटाएं',
+        fileNamePlaceholder: 'path/to/file.js', noFiles: 'अभी कोई फ़ाइल नहीं',
+        line: 'पंक्ति', col: 'स्तंभ', statusCreated: 'बनाया गया', statusModified: 'संशोधित',
+        closeWorkspace: 'एडिटर पर वापस जाएं'
     },
     // 12. Korean
     ko: {
@@ -196,7 +251,12 @@ const MyWysiwygI18n = {
         code: '코드 블록 삽입', hr: '가로줄',
         undo: '실행 취소', redo: '다시 실행', fullscreen: '전체 화면', html: '소스 코드 (HTML)',
         expand: '도구 모음 확장', chars: '문자', words: '단어', limitReached: '문자 제한에 도달했습니다!',
-        insert: '삽입', save: '저장', cancel: '취소'
+        insert: '삽입', save: '저장', cancel: '취소',
+        codeWorkspace: '코드 작업 공간', explorer: '탐색기', files: '파일',
+        copyCode: '복사', copied: '복사됨!', newFile: '새 파일', deleteFile: '파일 삭제',
+        fileNamePlaceholder: 'path/to/file.js', noFiles: '파일이 없습니다',
+        line: '줄', col: '열', statusCreated: '생성됨', statusModified: '수정됨',
+        closeWorkspace: '편집기로 돌아가기'
     },
     // 13. Turkish
     tr: {
@@ -212,7 +272,12 @@ const MyWysiwygI18n = {
         code: 'Kod Ekle', hr: 'Yatay Çizgi',
         undo: 'Geri Al', redo: 'Yinele', fullscreen: 'Tam Ekran', html: 'Kaynak Kodu (HTML)',
         expand: 'Araç Çubuğunu Genişlet', chars: 'Karakter', words: 'Kelime', limitReached: 'Karakter sınırına ulaşıldı!',
-        insert: 'Ekle', save: 'Kaydet', cancel: 'İptal'
+        insert: 'Ekle', save: 'Kaydet', cancel: 'İptal',
+        codeWorkspace: 'Kod Alanı', explorer: 'Gezgin', files: 'Dosyalar',
+        copyCode: 'Kopyala', copied: 'Kopyalandı!', newFile: 'Yeni Dosya', deleteFile: 'Dosyayı Sil',
+        fileNamePlaceholder: 'yol/dosya.js', noFiles: 'Henüz dosya yok',
+        line: 'St', col: 'Süt', statusCreated: 'Oluşturuldu', statusModified: 'Değiştirildi',
+        closeWorkspace: 'Düzenleyiciye Dön'
     },
     // 14. Dutch
     nl: {
@@ -228,7 +293,12 @@ const MyWysiwygI18n = {
         code: 'Codeblok invoegen', hr: 'Horizontale lijn',
         undo: 'Ongedaan maken', redo: 'Opnieuw uitvoeren', fullscreen: 'Volledig scherm', html: 'Broncode (HTML)',
         expand: 'Werkbalk uitvouwen', chars: 'Tekens', words: 'Woorden', limitReached: 'Tekenlimiet bereikt!',
-        insert: 'Invoegen', save: 'Opslaan', cancel: 'Annuleren'
+        insert: 'Invoegen', save: 'Opslaan', cancel: 'Annuleren',
+        codeWorkspace: 'Codewerkruimte', explorer: 'Verkenner', files: 'Bestanden',
+        copyCode: 'Kopiëren', copied: 'Gekopieerd!', newFile: 'Nieuw bestand', deleteFile: 'Bestand verwijderen',
+        fileNamePlaceholder: 'pad/bestand.js', noFiles: 'Nog geen bestanden',
+        line: 'Rg', col: 'Kol', statusCreated: 'Aangemaakt', statusModified: 'Gewijzigd',
+        closeWorkspace: 'Terug naar editor'
     },
     // 15. Polish
     pl: {
@@ -244,7 +314,12 @@ const MyWysiwygI18n = {
         code: 'Wstaw kod', hr: 'Linia pozioma',
         undo: 'Cofnij', redo: 'Ponów', fullscreen: 'Pełny ekran', html: 'Kod źródłowy (HTML)',
         expand: 'Rozwiń pasek', chars: 'Znaki', words: 'Słowa', limitReached: 'Osiągnięto limit znaków!',
-        insert: 'Wstaw', save: 'Zapisz', cancel: 'Anuluj'
+        insert: 'Wstaw', save: 'Zapisz', cancel: 'Anuluj',
+        codeWorkspace: 'Obszar kodu', explorer: 'Eksplorator', files: 'Pliki',
+        copyCode: 'Kopiuj', copied: 'Skopiowano!', newFile: 'Nowy plik', deleteFile: 'Usuń plik',
+        fileNamePlaceholder: 'sciezka/plik.js', noFiles: 'Brak plików',
+        line: 'Wrs', col: 'Kol', statusCreated: 'Utworzono', statusModified: 'Zmodyfikowano',
+        closeWorkspace: 'Powrót do edytora'
     },
     // 16. Indonesian
     id: {
@@ -260,7 +335,12 @@ const MyWysiwygI18n = {
         code: 'Sisipkan Kode', hr: 'Garis Horizontal',
         undo: 'Batal', redo: 'Ulangi', fullscreen: 'Layar Penuh', html: 'Kode Sumber (HTML)',
         expand: 'Perluas Bilah Alat', chars: 'Karakter', words: 'Kata', limitReached: 'Batas karakter tercapai!',
-        insert: 'Sisipkan', save: 'Simpan', cancel: 'Batal'
+        insert: 'Sisipkan', save: 'Simpan', cancel: 'Batal',
+        codeWorkspace: 'Ruang Kode', explorer: 'Penjelajah', files: 'Berkas',
+        copyCode: 'Salin', copied: 'Disalin!', newFile: 'Berkas Baru', deleteFile: 'Hapus Berkas',
+        fileNamePlaceholder: 'path/file.js', noFiles: 'Belum ada berkas',
+        line: 'Brs', col: 'Kol', statusCreated: 'Dibuat', statusModified: 'Dimodifikasi',
+        closeWorkspace: 'Kembali ke Editor'
     },
     // 17. Vietnamese
     vi: {
@@ -276,7 +356,12 @@ const MyWysiwygI18n = {
         code: 'Chèn mã', hr: 'Đường ngang',
         undo: 'Hoàn tác', redo: 'Làm lại', fullscreen: 'Toàn màn hình', html: 'Mã nguồn (HTML)',
         expand: 'Mở rộng thanh công cụ', chars: 'Ký tự', words: 'Từ', limitReached: 'Đã đạt giới hạn ký tự!',
-        insert: 'Chèn', save: 'Lưu', cancel: 'Hủy'
+        insert: 'Chèn', save: 'Lưu', cancel: 'Hủy',
+        codeWorkspace: 'Không gian mã', explorer: 'Trình duyệt tệp', files: 'Tệp',
+        copyCode: 'Sao chép', copied: 'Đã sao chép!', newFile: 'Tệp mới', deleteFile: 'Xóa tệp',
+        fileNamePlaceholder: 'duong-dan/tep.js', noFiles: 'Chưa có tệp nào',
+        line: 'Dòng', col: 'Cột', statusCreated: 'Đã tạo', statusModified: 'Đã sửa',
+        closeWorkspace: 'Quay lại trình soạn thảo'
     },
     // 18. Thai
     th: {
@@ -292,7 +377,12 @@ const MyWysiwygI18n = {
         code: 'แทรกโค้ด', hr: 'เส้นแนวนอน',
         undo: 'เลิกทำ', redo: 'ทำซ้ำ', fullscreen: 'เต็มหน้าจอ', html: 'ซอร์สโค้ด (HTML)',
         expand: 'ขยายแถบเครื่องมือ', chars: 'ตัวอักษร', words: 'คำ', limitReached: 'ถึงขีดจำกัดตัวอักษรแล้ว!',
-        insert: 'แทรก', save: 'บันทึก', cancel: 'ยกเลิก'
+        insert: 'แทรก', save: 'บันทึก', cancel: 'ยกเลิก',
+        codeWorkspace: 'พื้นที่ทำงานโค้ด', explorer: 'ตัวสำรวจ', files: 'ไฟล์',
+        copyCode: 'คัดลอก', copied: 'คัดลอกแล้ว!', newFile: 'ไฟล์ใหม่', deleteFile: 'ลบไฟล์',
+        fileNamePlaceholder: 'path/to/file.js', noFiles: 'ยังไม่มีไฟล์',
+        line: 'บรรทัด', col: 'คอลัมน์', statusCreated: 'สร้างแล้ว', statusModified: 'แก้ไขแล้ว',
+        closeWorkspace: 'กลับไปยังตัวแก้ไข'
     },
     // 19. Greek
     el: {
@@ -308,7 +398,12 @@ const MyWysiwygI18n = {
         code: 'Εισαγωγή κώδικα', hr: 'Οριζόντια γραμμή',
         undo: 'Αναίρεση', redo: 'Ακύρωση αναίρεσης', fullscreen: 'Πλήρης οθόνη', html: 'Πηγαίος κώδικας (HTML)',
         expand: 'Ανάπτυξη γραμμής εργαλείων', chars: 'Χαρακτήρες', words: 'Λέξεις', limitReached: 'Φτάσατε το όριο χαρακτήρων!',
-        insert: 'Εισαγωγή', save: 'Αποθήκευση', cancel: 'Ακύρωση'
+        insert: 'Εισαγωγή', save: 'Αποθήκευση', cancel: 'Ακύρωση',
+        codeWorkspace: 'Χώρος κώδικα', explorer: 'Εξερευνητής', files: 'Αρχεία',
+        copyCode: 'Αντιγραφή', copied: 'Αντιγράφηκε!', newFile: 'Νέο αρχείο', deleteFile: 'Διαγραφή αρχείου',
+        fileNamePlaceholder: 'path/to/file.js', noFiles: 'Δεν υπάρχουν αρχεία',
+        line: 'Γρ', col: 'Στ', statusCreated: 'Δημιουργήθηκε', statusModified: 'Τροποποιήθηκε',
+        closeWorkspace: 'Επιστροφή στον επεξεργαστή'
     },
     // 20. Bengali
     bn: {
@@ -324,6 +419,11 @@ const MyWysiwygI18n = {
         code: 'কোড ব্লক সন্নিবেশ করুন', hr: 'অনুভূমিক রেখা',
         undo: 'পূর্বাবস্থায় ফেরান', redo: 'পুনরায় করুন', fullscreen: 'পূর্ণ স্ক্রিন', html: 'সোর্স কোড (HTML)',
         expand: 'টুলবার প্রসারিত করুন', chars: 'অক্ষর', words: 'শব্দ', limitReached: 'অক্ষরের সীমা পৌঁছেছে!',
-        insert: 'সন্নিবেশ করুন', save: 'সংরক্ষণ করুন', cancel: 'বাতিল করুন'
+        insert: 'সন্নিবেশ করুন', save: 'সংরক্ষণ করুন', cancel: 'বাতিল করুন',
+        codeWorkspace: 'কোড ওয়ার্কস্পেস', explorer: 'এক্সপ্লোরার', files: 'ফাইলসমূহ',
+        copyCode: 'কপি করুন', copied: 'কপি হয়েছে!', newFile: 'নতুন ফাইল', deleteFile: 'ফাইল মুছুন',
+        fileNamePlaceholder: 'path/to/file.js', noFiles: 'এখনও কোনো ফাইল নেই',
+        line: 'লাইন', col: 'কলাম', statusCreated: 'তৈরি হয়েছে', statusModified: 'পরিবর্তিত',
+        closeWorkspace: 'এডিটরে ফিরে যান'
     }
 };
